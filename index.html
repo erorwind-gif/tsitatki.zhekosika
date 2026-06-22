@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЖЕКОСІК ТРАКТУЕТ</title>
+<style>
+  :root{
+    --asphalt:#232323;
+    --asphalt-2:#2e2c29;
+    --seed:#c9a13b;
+    --seed-dim:#8a6c24;
+    --brick:#8b3a32;
+    --cream:#ece5d0;
+    --crack:#161513;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 38px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 38px),
+      radial-gradient(ellipse at 30% 0%, #3a3733 0%, var(--asphalt) 55%, var(--crack) 100%);
+    color:var(--cream);
+    font-family: 'Courier New', monospace;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 60px;
+  }
+
+  @font-face{
+    /* fallback stack only, no external load needed */
+  }
+
+  h1.logo{
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(2.4rem, 9vw, 4.6rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 10px 0 2px;
+    color: var(--seed);
+    text-shadow: 3px 3px 0 var(--crack), 0 0 22px rgba(201,161,59,0.25);
+    text-align:center;
+    line-height:0.95;
+  }
+
+  .subtitle{
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity:0.55;
+    margin-bottom: 28px;
+    text-align:center;
+  }
+
+  .seeds{
+    display:flex;
+    gap:6px;
+    margin-bottom: 18px;
+    opacity:0.8;
+  }
+  .seeds span{
+    width:7px;height:11px;
+    background: linear-gradient(180deg, #4a3a1c, #1c1610);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(20deg);
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    background: linear-gradient(160deg, var(--asphalt-2), #201e1b);
+    border: 2px solid #000;
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgba(201,161,59,0.25) inset,
+      0 18px 40px rgba(0,0,0,0.55);
+    padding: 38px 30px 30px;
+    margin-bottom: 26px;
+  }
+
+  .card::before{
+    content:"СТЕНД №"attr(data-n);
+  }
+
+  .stamp{
+    position:absolute;
+    top:-14px;
+    left:24px;
+    background: var(--brick);
+    color:var(--cream);
+    font-family: Impact, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing:2px;
+    padding: 4px 12px;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  blockquote{
+    margin: 18px 0 14px;
+    font-size: clamp(1.15rem, 4.4vw, 1.55rem);
+    line-height: 1.45;
+    color: var(--cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+  }
+  blockquote::before{ content:"«"; color:var(--seed); font-style:normal;}
+  blockquote::after{ content:"»"; color:var(--seed); font-style:normal;}
+
+  .sign{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top: 22px;
+    border-top: 1px dashed rgba(236,229,208,0.25);
+    padding-top: 14px;
+  }
+
+  .sign .who{
+    font-family: Impact, sans-serif;
+    letter-spacing: 1px;
+    color: var(--seed);
+    font-size: 1rem;
+    text-transform: uppercase;
+  }
+
+  .sign .num{
+    font-size: 0.75rem;
+    opacity: 0.4;
+  }
+
+  button{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    font-family: Impact, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+    color:var(--crack);
+    background: linear-gradient(180deg, #ddb84a, var(--seed-dim));
+    padding: 14px 30px;
+    border-radius: 3px;
+    box-shadow: 0 5px 0 #5d4a17, 0 8px 14px rgba(0,0,0,0.5);
+    transition: transform .08s ease;
+  }
+  button:active{
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #5d4a17, 0 3px 6px rgba(0,0,0,0.5);
+  }
+
+  .footer{
+    margin-top:6px;
+    font-size:0.7rem;
+    opacity:0.35;
+    letter-spacing:1px;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .card{ animation: appear .35s ease-out; }
+  }
+  @keyframes appear{
+    from{ opacity:0; transform: translateY(10px) scale(0.985); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="seeds">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <h1 class="logo">ЖЕКОСІК<br>ТРАКТУЕТ</h1>
+  <div class="subtitle">мудрість з підвіконня · випуск №<span id="ep">1</span></div>
+
+  <div class="card" id="card">
+    <div class="stamp">ЦИТАТА ДНЯ</div>
+    <blockquote id="quote">Загрузка мудрості...</blockquote>
+    <div class="sign">
+      <div class="who" id="who">ЖЕКОСІК</div>
+      <div class="num" id="num">#001</div>
+    </div>
+  </div>
+
+  <button id="next">Трактувати далі →</button>
+  <div class="footer">сказано біля гаражів · підтверджено сусідом дядею Толею</div>
+
+<script>
+const quotes = [
+  ["Машина — не просто залізо. Машина — це продовження твоєї душі, тільки на гарантії.", "ЖЕКОСІК"],
+  ["Хочеш дружити з усіма — навчись мовчати, коли всі говорять, і говорити, коли всі мовчать.", "ЖЕКОСІК"],
+  ["Гроші не пахнуть, а ось зарплата — взагалі без запаху, бо її ніхто не бачив.", "ЖЕКОСІК"],
+  ["У житті як на шахматах: хто рано встав — того й коня з'їли.", "ЖЕКОСІК"],
+  ["Не той сильний, хто багато тягає, а той, хто знає, де поставити машину так, щоб не подряпали.", "ЖЕКОСІК"],
+  ["Справжній чоловік мовчить про проблеми. Він про них співає під гітару о другій ночі.", "ЖЕКОСІК"],
+  ["Кожен має свій хрест. У когось — діти, у когось — кредит, а у мене — сусід зверху.", "ЖЕКОСІК"],
+  ["Час — гроші. Тому я завжди спізнююсь — економлю.", "ЖЕКОСІК"],
+  ["Дружба перевіряється не словом, а тим, хто прийде вночі забирати тебе з відділку.", "ЖЕКОСІК"],
+  ["Не вір тому, хто не їв семки на лавці. Він не знає, що таке справжня філософія.", "ЖЕКОСІК"],
+  ["Життя — це біг з перешкодами, де перешкоди ти сам собі і ставиш, і об'їжджаєш.", "ЖЕКОСІК"],
+  ["Найкращий план на завтра — той, який ти ще навіть не почав сьогодні.", "ЖЕКОСІК"],
+  ["Любов — як заправка: спочатку дешево й приємно, а потім дивишся на ціни і йдеш пішки.", "ЖЕКОСІК"],
+  ["Хто рано встає — тому й заздрить решта подвір'я.", "ЖЕКОСІК"],
+  ["Не питай, що подвір'я зробило для тебе. Питай, чому ти ще не виніс сміття.", "ЖЕКОСІК"],
+  ["Справжня мудрість приходить після третьої спроби завести машину взимку.", "ЖЕКОСІК"],
+  ["Якщо тебе не розуміють — значить, ти ще не доніс пляшку до лавки.", "ЖЕКОСІК"],
+  ["Краще пізно, ніж ще пізніше — а краще взагалі не приходити, щоб не псувати статистику.", "ЖЕКОСІК"],
+  ["Сила в правді, а правда в тому, хто гучніше скаже у дворі.", "ЖЕКОСІК"],
+  ["Гараж — не просто будівля. Гараж — це місце, де чоловік стає філософом, а холодильник — святинею.", "ЖЕКОСІК"]
+];
+
+const quoteEl = document.getElementById('quote');
+const whoEl = document.getElementById('who');
+const numEl = document.getElementById('num');
+const epEl = document.getElementById('ep');
+const card = document.getElementById('card');
+
+let episode = 1;
+let lastIndex = -1;
+
+function pad(n){ return String(n).padStart(3, '0'); }
+
+function showQuote(){
+  let idx;
+  do { idx = Math.floor(Math.random() * quotes.length); } while (idx === lastIndex && quotes.length > 1);
+  lastIndex = idx;
+
+  const [text, who] = quotes[idx];
+  quoteEl.textContent = text;
+  whoEl.textContent = who;
+  numEl.textContent = '#' + pad(idx + 1);
+  episode += 1;
+  epEl.textContent = episode;
+
+  card.style.animation = 'none';
+  requestAnimationFrame(() => { card.style.animation = ''; });
+}
+
+document.getElementById('next').addEventListener('click', showQuote);
+showQuote();
+</script>
+</body>
+</html>
